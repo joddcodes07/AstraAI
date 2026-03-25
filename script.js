@@ -211,11 +211,17 @@ function appendMessageUI(sender, content, isHtml = false) {
 }
 
 async function query(data) {
+    const userToken = document.getElementById('hf-token').value.trim();
+    if (!userToken) {
+        document.getElementById('typing-indicator').classList.remove('active');
+        alert("Please enter your Hugging Face API token in the sidebar first.");
+        throw new Error("Missing API Token");
+    }
     const response = await fetch(
         "https://router.huggingface.co/v1/chat/completions",
         {
             headers: {
-                Authorization: "Bearer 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",
+                Authorization: `Bearer ${userToken}`,
                 "Content-Type": "application/json",
             },
             method: "POST",
@@ -230,11 +236,17 @@ async function query(data) {
 }
 
 async function generateImage(prompt) {
+    const userToken = document.getElementById('hf-token').value.trim();
+    if (!userToken) {
+        document.getElementById('typing-indicator').classList.remove('active');
+        alert("Please enter your Hugging Face API token in the sidebar first.");
+        throw new Error("Missing API Token");
+    }
     const response = await fetch(
         "https://router.huggingface.co/hf-inference/models/stabilityai/stable-diffusion-xl-base-1.0",
         {
             headers: {
-                Authorization: "Bearer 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",
+                Authorization: `Bearer ${userToken}`,
                 "Content-Type": "application/json",
             },
             method: "POST",

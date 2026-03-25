@@ -60,6 +60,40 @@ body {
     filter: drop-shadow(0 0 10px rgba(255, 123, 0, 0.3));
 }
 
+.api-config {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.api-config label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 5px;
+}
+
+#hf-token {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: #fff;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+#hf-token:focus {
+    border-color: #ff7b00;
+}
+
+#hf-token::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
 .glass-btn {
     width: 100%;
     padding: 14px;
@@ -89,13 +123,19 @@ body {
 }
 
 .glass-btn.primary {
-    background: linear-gradient(to right, #ff204e, #ff7b00);
-    border: 1px solid #ff7b00;
+    background: rgba(255, 123, 0, 0.08);
+    border: 1px solid rgba(255, 123, 0, 0.3);
+    transition: all 0.3s ease;
 }
 
 .glass-btn.primary:hover {
-    background: linear-gradient(to right, #ff7b00, #ff204e);
-    box-shadow: 0 0 20px rgba(255, 123, 0, 0.4);
+    background: rgba(255, 123, 0, 0.15);
+    border-color: rgba(255, 123, 0, 0.6);
+    box-shadow: 0 0 12px rgba(255, 123, 0, 0.15);
+}
+
+.glass-btn.primary .icon {
+    color: #ff7b00;
 }
 
 .history-container {
