@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Studio</title>
+    <link rel="stylesheet" href="style.css?v=7">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>✨ Astra AI</h2>
+            </div>
+            <button id="new-chat-btn" class="glass-btn primary">
+                <span class="icon">+</span> New Chat
+            </button>
+            <div class="history-container">
+                <h3>Previous Conversations</h3>
+                <ul id="history-list" class="history-list">
+                    <!-- Populated by JS -->
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-panel">
+            <div id="welcome-screen" class="welcome-screen">
+                <h1>Welcome to Astra AI</h1>
+                <p>Ask a question or describe an image.</p>
+                <div class="suggestion-grid">
+                    <div class="suggestion-card"></div>
+                    <div class="suggestion-card"></div>
+                    <div class="suggestion-card"></div>
+                </div>
+            </div>
+
+            <div id="chat-history" class="chat-history hidden">
+                <!-- Messages will be appended here -->
+            </div>
+
+            <div class="typing-indicator" id="typing-indicator">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+            <!-- Consolidated Input Bar -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <div class="custom-select">
+                        <select id="mode-select">
+                            <option value="text">Text</option>
+                            <option value="image">Image</option>
+                        </select>
+                    </div>
+                    <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off">
+                    <button id="send-btn" class="send-btn">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2.01 21L23 12L2.01 3L2 10l15 2l-15 2z" fill="currentColor" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>
